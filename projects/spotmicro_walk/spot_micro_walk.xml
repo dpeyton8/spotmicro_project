@@ -1,0 +1,120 @@
+<mujoco model="spot_micro_walk_calibrated">
+  <compiler angle="radian" meshdir="." autolimits="true" />
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" iterations="80">
+    <flag warmstart="enable" />
+  </option>
+  <default>
+    <joint damping="0.10" frictionloss="0.03" armature="0.002" />
+    <geom solref="0.015 1" solimp="0.90 0.95 0.001" margin="0.001" />
+  </default>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.6 0.8 1.0" rgb2="0.2 0.4 0.8" width="512" height="512" />
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.9 0.9 0.9" rgb2="0.7 0.7 0.7" width="512" height="512" />
+    <material name="grid" texture="grid" texrepeat="10 10" reflectance="0.1" />
+    <material name="yellow" rgba="0.92 0.83 0.0 1" />
+    <material name="black" rgba="0.1 0.1 0.1 1" />
+    <material name="grey" rgba="0.6 0.6 0.6 1" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="0.8 0.8 0.8" />
+    <geom name="floor" size="50 50 0.1" type="plane" material="grid" friction="0.8 0.01 0.0001" condim="4" contype="1" conaffinity="2" />
+    <body name="base_link" pos="0 0 0.25">
+      <freejoint name="root" />
+      <inertial pos="0 0 0" mass="0.88" diaginertia="0.0025 0.0075 0.0085" />
+      <geom size="0.07 0.055 0.035" type="box" rgba="0.1 0.1 0.1 1" mass="0" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" />
+      <geom size="0.04925 0.02885 0.035" pos="0 0 0.035" type="box" rgba="0.1 0.1 0.1 1" mass="0" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" />
+      <geom size="0.02 0.055 0.035" pos="0.135 0 0" type="box" rgba="0.92 0.83 0 1" mass="0" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" />
+      <geom size="0.029 0.055 0.035" pos="-0.145 0 0" type="box" rgba="0.92 0.83 0 1" mass="0" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" />
+      <body name="front_left_shoulder_link" pos="0.093 0.039 0">
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00012 0.00012 0.00008" />
+        <joint name="front_left_shoulder" pos="0 0 0" axis="1 0 0" range="-0.548 0.548" actuatorfrcrange="-4 4" frictionloss="0.03" damping="0.10" armature="0.002" />
+        <geom size="0.022 0.019 0.035" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+        <body name="front_left_leg_link" pos="0 0.055 0">
+          <inertial pos="0 0 -0.05375" mass="0.18" diaginertia="0.00018 0.00018 0.00004" />
+          <joint name="front_left_leg" pos="0 0 0" axis="0 1 0" range="-2.666 1.548" actuatorfrcrange="-4 4" damping="0.10" frictionloss="0.03" armature="0.002" />
+          <geom size="0.014 0.018 0.05375" pos="0 0 -0.05" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+          <body name="front_left_foot_link" pos="0 0 -0.1075">
+            <inertial pos="0 0 -0.065" mass="0.16" diaginertia="0.00023 0.00023 0.00003" />
+            <joint name="front_left_foot" pos="0 0 0" axis="0 1 0" range="-2.6 0.1" actuatorfrcrange="-4 4" frictionloss="0.03" damping="0.10" armature="0.002" />
+            <geom size="0.013 0.01 0.065" pos="0 0 -0.05" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+            <geom name="front_left_toe" size="0.015" pos="0 0 -0.130" rgba="0.6 0.6 0.6 1" contype="2" conaffinity="1" mass="0.035" type="sphere" friction="0.8 0.01 0.0001" condim="4" priority="1" />
+            <geom name="front_left_lower_collision" type="capsule" fromto="0 0 0 0 0 -0.118" size="0.011" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+          </body>
+          <geom name="front_left_upper_collision" type="capsule" fromto="0 0 0 0 0 -0.1075" size="0.014" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+        </body>
+        <geom name="front_left_shoulder_collision" type="capsule" fromto="0 0 0 0 0.055 0" size="0.016" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+      </body>
+      <body name="front_right_shoulder_link" pos="0.093 -0.039 0">
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00012 0.00012 0.00008" />
+        <joint name="front_right_shoulder" pos="0 0 0" axis="1 0 0" range="-0.548 0.548" actuatorfrcrange="-4 4" frictionloss="0.03" damping="0.10" armature="0.002" />
+        <geom size="0.022 0.019 0.035" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+        <body name="front_right_leg_link" pos="0 -0.055 0">
+          <inertial pos="0 0 -0.05375" mass="0.18" diaginertia="0.00018 0.00018 0.00004" />
+          <joint name="front_right_leg" pos="0 0 0" axis="0 1 0" range="-2.666 1.548" actuatorfrcrange="-4 4" damping="0.10" frictionloss="0.03" armature="0.002" />
+          <geom size="0.014 0.018 0.05375" pos="0 0 -0.05" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+          <body name="front_right_foot_link" pos="0 0 -0.1075">
+            <inertial pos="0 0 -0.065" mass="0.16" diaginertia="0.00023 0.00023 0.00003" />
+            <joint name="front_right_foot" pos="0 0 0" axis="0 1 0" range="-2.6 0.1" actuatorfrcrange="-4 4" frictionloss="0.03" damping="0.10" armature="0.002" />
+            <geom size="0.013 0.01 0.065" pos="0 0 -0.05" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+            <geom name="front_right_toe" size="0.015" pos="0 0 -0.130" rgba="0.6 0.6 0.6 1" contype="2" conaffinity="1" mass="0.035" type="sphere" friction="0.8 0.01 0.0001" condim="4" priority="1" />
+            <geom name="front_right_lower_collision" type="capsule" fromto="0 0 0 0 0 -0.118" size="0.011" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+          </body>
+          <geom name="front_right_upper_collision" type="capsule" fromto="0 0 0 0 0 -0.1075" size="0.014" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+        </body>
+        <geom name="front_right_shoulder_collision" type="capsule" fromto="0 0 0 0 -0.055 0" size="0.016" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+      </body>
+      <body name="rear_left_shoulder_link" pos="-0.093 0.039 0">
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00012 0.00012 0.00008" />
+        <joint name="rear_left_shoulder" pos="0 0 0" axis="1 0 0" range="-0.548 0.548" actuatorfrcrange="-4 4" frictionloss="0.03" damping="0.10" armature="0.002" />
+        <geom size="0.022 0.019 0.035" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+        <body name="rear_left_leg_link" pos="0 0.055 0">
+          <inertial pos="0 0 -0.05375" mass="0.18" diaginertia="0.00018 0.00018 0.00004" />
+          <joint name="rear_left_leg" pos="0 0 0" axis="0 1 0" range="-2.666 1.548" actuatorfrcrange="-4 4" damping="0.10" frictionloss="0.03" armature="0.002" />
+          <geom size="0.014 0.018 0.05375" pos="0 0 -0.05" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+          <body name="rear_left_foot_link" pos="0 0 -0.1075">
+            <inertial pos="0 0 -0.065" mass="0.16" diaginertia="0.00023 0.00023 0.00003" />
+            <joint name="rear_left_foot" pos="0 0 0" axis="0 1 0" range="-2.6 0.1" actuatorfrcrange="-4 4" frictionloss="0.03" damping="0.10" armature="0.002" />
+            <geom size="0.013 0.01 0.065" pos="0 0 -0.05" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+            <geom name="rear_left_toe" size="0.015" pos="0 0 -0.130" rgba="0.6 0.6 0.6 1" contype="2" conaffinity="1" mass="0.035" type="sphere" friction="0.8 0.01 0.0001" condim="4" priority="1" />
+            <geom name="rear_left_lower_collision" type="capsule" fromto="0 0 0 0 0 -0.118" size="0.011" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+          </body>
+          <geom name="rear_left_upper_collision" type="capsule" fromto="0 0 0 0 0 -0.1075" size="0.014" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+        </body>
+        <geom name="rear_left_shoulder_collision" type="capsule" fromto="0 0 0 0 0.055 0" size="0.016" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+      </body>
+      <body name="rear_right_shoulder_link" pos="-0.093 -0.039 0">
+        <inertial pos="0 0 0" mass="0.12" diaginertia="0.00012 0.00012 0.00008" />
+        <joint name="rear_right_shoulder" pos="0 0 0" axis="1 0 0" range="-0.548 0.548" actuatorfrcrange="-4 4" frictionloss="0.03" damping="0.10" armature="0.002" />
+        <geom size="0.022 0.019 0.035" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+        <body name="rear_right_leg_link" pos="0 -0.055 0">
+          <inertial pos="0 0 -0.05375" mass="0.18" diaginertia="0.00018 0.00018 0.00004" />
+          <joint name="rear_right_leg" pos="0 0 0" axis="0 1 0" range="-2.666 1.548" actuatorfrcrange="-4 4" damping="0.10" frictionloss="0.03" armature="0.002" />
+          <geom size="0.014 0.018 0.05375" pos="0 0 -0.05" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+          <body name="rear_right_foot_link" pos="0 0 -0.1075">
+            <inertial pos="0 0 -0.065" mass="0.16" diaginertia="0.00023 0.00023 0.00003" />
+            <joint name="rear_right_foot" pos="0 0 0" axis="0 1 0" range="-2.6 0.1" actuatorfrcrange="-4 4" frictionloss="0.03" damping="0.10" armature="0.002" />
+            <geom size="0.013 0.01 0.065" pos="0 0 -0.05" type="box" rgba="0.1 0.1 0.1 1" contype="0" conaffinity="0" mass="0" />
+            <geom name="rear_right_toe" size="0.015" pos="0 0 -0.130" rgba="0.6 0.6 0.6 1" contype="2" conaffinity="1" mass="0.035" type="sphere" friction="0.8 0.01 0.0001" condim="4" priority="1" />
+            <geom name="rear_right_lower_collision" type="capsule" fromto="0 0 0 0 0 -0.118" size="0.011" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+          </body>
+          <geom name="rear_right_upper_collision" type="capsule" fromto="0 0 0 0 0 -0.1075" size="0.014" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+        </body>
+        <geom name="rear_right_shoulder_collision" type="capsule" fromto="0 0 0 0 -0.055 0" size="0.016" mass="0" rgba="0.1 0.1 0.1 0.22" contype="2" conaffinity="1" friction="0.45 0.005 0.0001" condim="4" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="front_left_shoulder" name="front_left_shoulder_actuator" kp="35" kv="2.5" ctrlrange="-0.548 0.548" forcerange="-3 3" />
+    <position joint="front_left_leg" name="front_left_leg_actuator" kp="55" kv="4.0" ctrlrange="-2.666 1.548" forcerange="-4 4" />
+    <position joint="front_left_foot" name="front_left_foot_actuator" kp="55" kv="4.0" ctrlrange="-2.6 0.1" forcerange="-4 4" />
+    <position joint="front_right_shoulder" name="front_right_shoulder_actuator" kp="35" kv="2.5" ctrlrange="-0.548 0.548" forcerange="-3 3" />
+    <position joint="front_right_leg" name="front_right_leg_actuator" kp="55" kv="4.0" ctrlrange="-2.666 1.548" forcerange="-4 4" />
+    <position joint="front_right_foot" name="front_right_foot_actuator" kp="55" kv="4.0" ctrlrange="-2.6 0.1" forcerange="-4 4" />
+    <position joint="rear_left_shoulder" name="rear_left_shoulder_actuator" kp="35" kv="2.5" ctrlrange="-0.548 0.548" forcerange="-3 3" />
+    <position joint="rear_left_leg" name="rear_left_leg_actuator" kp="55" kv="4.0" ctrlrange="-2.666 1.548" forcerange="-4 4" />
+    <position joint="rear_left_foot" name="rear_left_foot_actuator" kp="55" kv="4.0" ctrlrange="-2.6 0.1" forcerange="-4 4" />
+    <position joint="rear_right_shoulder" name="rear_right_shoulder_actuator" kp="35" kv="2.5" ctrlrange="-0.548 0.548" forcerange="-3 3" />
+    <position joint="rear_right_leg" name="rear_right_leg_actuator" kp="55" kv="4.0" ctrlrange="-2.666 1.548" forcerange="-4 4" />
+    <position joint="rear_right_foot" name="rear_right_foot_actuator" kp="55" kv="4.0" ctrlrange="-2.6 0.1" forcerange="-4 4" />
+  </actuator>
+</mujoco>
