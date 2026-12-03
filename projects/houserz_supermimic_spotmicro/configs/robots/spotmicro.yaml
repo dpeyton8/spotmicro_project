@@ -1,0 +1,25 @@
+# Cometyang/Mike SpotMicro, derived from the separately validated 2.72 kg MJCF.
+# Geometry is read from the MJCF; the 130 mm calf-to-toe dimension is checked by
+# scripts/prepare_spotmicro_model.py.
+xml: src/supermimic/robots/assets/spotmicro/spotmicro_training.xml
+root_body: base_link
+legs:
+  FL: [front_left_shoulder, front_left_leg, front_left_foot, FL]
+  FR: [front_right_shoulder, front_right_leg, front_right_foot, FR]
+  RL: [rear_left_shoulder, rear_left_leg, rear_left_foot, RL]
+  RR: [rear_right_shoulder, rear_right_leg, rear_right_foot, RR]
+geoms:
+  foot: front_left_toe
+  trunk: trunk_collision
+knee_sign: -1
+# Verified Cometyang front-leg standing pose. Rear legs use a slightly different
+# pose in spotmicro.py, but this pair sets the retargeting height and IK branch.
+stance: [0.9408, -1.7819]
+checks:
+  # Geometry-scaled starting values; validate against physical joint-speed data.
+  max_joint_speed: 12.0
+  min_knee_z: 0.010
+  min_foot_gap: 0.035
+  max_root_height: 0.35
+  max_root_speed: 0.50
+  min_half_track: 0.035
